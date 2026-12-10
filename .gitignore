@@ -1,0 +1,5 @@
+roles/external/
+collections/
+*.retry
+__pycache__/
+*.pyc

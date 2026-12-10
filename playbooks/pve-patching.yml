@@ -1,0 +1,22 @@
+---
+- name: Update and reboot Proxmox cluster nodes one at a time
+  hosts: proxmox_nodes
+  become: true
+  serial: 1
+  max_fail_percentage: 0
+  pre_tasks:
+    - name: Check cluster quorum before starting maintenance
+      ansible.builtin.command: pvecm status
+      register: pvecm_out
+      changed_when: false
+      failed_when: "'Quorate:          Yes' not in pvecm_out.stdout"
+
+  roles:
+    - role: update-pve-packages
+
+  post_tasks:
+    - name: Confirm node rejoined cluster and is quorate
+      ansible.builtin.command: pvecm status
+      register: pvecm_post
+      changed_when: false
+      failed_when: "'Quorate:          Yes' not in pvecm_post.stdout"
