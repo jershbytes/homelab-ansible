@@ -3,3 +3,11 @@ collections/
 *.retry
 __pycache__/
 *.pyc
+
+# The default root path for Ansible config files on the controller
+.ansible/
+
+# Vault passwords
+.vault_password
+
+/var/
