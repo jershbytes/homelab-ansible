@@ -1,8 +1,0 @@
----
-- name: Run pre-update checks or snapshot prep
-  ansible.builtin.debug:
-    msg: "Preparing host {{ inventory_hostname }} before external role runs"
-
-- name: Run external role via import_role
-  ansible.builtin.import_role:
-    name: grzegorzfranus.package_update

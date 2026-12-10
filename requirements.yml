@@ -1,7 +1,4 @@
 ---
-roles:
-  - name: grzegorzfranus.package_update
-
 collections:
   - name: community.general
   - name: community.proxmox

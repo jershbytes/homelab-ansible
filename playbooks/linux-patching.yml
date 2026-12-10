@@ -4,4 +4,4 @@
   become: true
 
   roles:
-    - role: update-linux-packages
+    - role: update_linux_packages

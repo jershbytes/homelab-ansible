@@ -12,7 +12,7 @@
       failed_when: "'Quorate:          Yes' not in pvecm_out.stdout"
 
   roles:
-    - role: update-pve-packages
+    - role: update_pve_packages
 
   post_tasks:
     - name: Confirm node rejoined cluster and is quorate

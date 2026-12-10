@@ -1,15 +1,20 @@
 ---
+- name: Run pre-update checks or snapshot prep
+  ansible.builtin.debug:
+    msg: "Preparing host {{ inventory_hostname }} before package update"
+
 - name: Update apt cache
   ansible.builtin.apt:
-    update_cache: yes
+    update_cache: true
 
 - name: Upgrade all packages
   ansible.builtin.apt:
     upgrade: dist
 
 - name: Check if reboot is required
+  ansible.builtin.stat:
+    path: /var/run/reboot-required
   register: reboot_required_file
-  ansible.builtin.stat: path=/var/run/reboot-required get_md5=no
 
 - name: Reboot the server if required
   ansible.builtin.reboot:
