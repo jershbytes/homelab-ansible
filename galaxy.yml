@@ -15,10 +15,10 @@ tags:
   - provisioning
   - docker
   - updates
-repository: https://github.com/jershbytes/ansible-homelab
-documentation: https://github.com/jershbytes/ansible-homelab#readme
-homepage: https://github.com/jershbytes/ansible-homelab
-issues: https://github.com/jershbytes/ansible-homelab/issues
+repository: https://github.com/jershbytes/homelab-ansible
+documentation: https://github.com/jershbytes/homelab-ansible#readme
+homepage: https://github.com/jershbytes/homelab-ansible
+issues: https://github.com/jershbytes/homelab-ansible/issues
 dependencies:
   community.general: "*"
   ansible.posix: "*"
