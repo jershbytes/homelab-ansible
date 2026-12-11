@@ -1,0 +1,6 @@
+---
+- name: Ping Pong - Check if hosts are reachable
+  hosts: all
+  tasks:
+    - name: Ping all hosts
+      ansible.builtin.ping:
