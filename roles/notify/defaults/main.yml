@@ -1,0 +1,12 @@
+---
+notify_enabled: true
+notify_title: "Patching complete on {{ inventory_hostname }}"
+notify_message: "" # optional full override
+notify_ntfy_url: "https://ntfy.sh"
+notify_ntfy_topic: "" # empty = skip ntfy
+notify_ntfy_priority: "default"
+notify_ntfy_tags: ""
+notify_ntfy_token: "" # optional bearer token
+notify_discord_webhook_url: "" # empty = skip discord
+notify_username: "Ansible"
+notify_discord_content_limit: 1900

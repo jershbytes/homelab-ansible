@@ -1,0 +1,39 @@
+---
+- name: Render notification message
+  ansible.builtin.set_fact:
+    notify_rendered_message: >-
+      {{
+        notify_message
+        if notify_message | length > 0
+        else lookup('ansible.builtin.template', role_path ~ '/templates/message.j2') | trim
+      }}
+
+- name: Send notification to ntfy
+  ansible.builtin.uri:
+    url: "{{ notify_ntfy_url | regex_replace('/+$', '') }}/{{ notify_ntfy_topic }}"
+    method: POST
+    body: "{{ notify_rendered_message }}"
+    headers:
+      Title: "{{ notify_title | replace('\n', ' ') }}"
+      Priority: "{{ notify_ntfy_priority }}"
+      Tags: "{{ notify_ntfy_tags if notify_ntfy_tags | length > 0 else omit }}"
+      Authorization: "{{ 'Bearer ' ~ notify_ntfy_token if notify_ntfy_token | length > 0 else omit }}"
+    status_code: 200
+  no_log: true
+  when:
+    - notify_enabled | bool
+    - notify_ntfy_topic | length > 0
+
+- name: Send notification to Discord
+  ansible.builtin.uri:
+    url: "{{ notify_discord_webhook_url }}"
+    method: POST
+    body_format: json
+    body:
+      content: "{{ notify_rendered_message | truncate(notify_discord_content_limit, true, '') }}"
+      username: "{{ notify_username }}"
+    status_code: [200, 204]
+  no_log: true
+  when:
+    - notify_enabled | bool
+    - notify_discord_webhook_url | length > 0

@@ -1,7 +1,0 @@
----
-- name: Update and reboot Proxmox cluster nodes one at a time
-  hosts: linux
-  become: true
-
-  roles:
-    - role: update_linux_packages

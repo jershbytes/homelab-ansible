@@ -1,0 +1,14 @@
+{{ notify_title }}
+
+Host: {{ inventory_hostname }}
+Playbook: {{ ansible_play_name | default('unknown playbook') }}
+Finished: {{ ansible_date_time.iso8601 | default('unknown') }}
+{% if update_summary is defined %}
+
+Packages changed: {{ 'yes' if update_summary.changed else 'no' }}
+Rebooted: {{ 'yes' if update_summary.rebooted else 'no' }}
+{% endif %}
+{% if notify_details is defined and notify_details | length > 0 %}
+
+{{ notify_details }}
+{% endif %}
