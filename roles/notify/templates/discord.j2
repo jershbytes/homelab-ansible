@@ -1,0 +1,35 @@
+{% set fields = [{'name': 'Severity', 'value': notify_severity | string, 'inline': true}] %}
+{% for name, value in (notify_fields | default({}, true)).items() %}
+{% set _ = fields.append({'name': name | string, 'value': value | string, 'inline': true}) %}
+{% endfor %}
+{% if update_summary is defined %}
+{% set _ = fields.append({'name': 'Packages changed', 'value': 'yes' if update_summary.changed else 'no', 'inline': true}) %}
+{% set _ = fields.append({'name': 'Rebooted', 'value': 'yes' if update_summary.rebooted else 'no', 'inline': true}) %}
+{% endif %}
+{% set timestamp = notify_timestamp | string | trim %}
+{% if timestamp | length == 0 %}
+{% set timestamp = ansible_date_time.epoch | default(now().timestamp() | int, true) %}
+{% endif %}
+{% set _ = fields.append({'name': 'Timestamp', 'value': '<t:' ~ timestamp ~ '>'}) %}
+{% set color = notify_discord_color | string | trim %}
+{% if color | length == 0 %}
+{% set color = notify_discord_colors[notify_severity] | default(notify_discord_colors['info']) %}
+{% endif %}
+{% set embed = {
+  'color': color | int,
+  'title': notify_title | string,
+  'description': notify_discord_description | string,
+  'fields': fields,
+} %}
+{% if inventory_hostname is defined %}
+{% set _ = embed.update({'author': {'name': inventory_hostname | string}}) %}
+{% endif %}
+{% set payload = {
+  'content': notify_discord_content | string | truncate(notify_discord_content_limit | int, true, ''),
+  'embeds': [embed],
+  'username': notify_username | string,
+} %}
+{% if notify_discord_avatar_url | string | length > 0 %}
+{% set _ = payload.update({'avatar_url': notify_discord_avatar_url | string}) %}
+{% endif %}
+{{ payload | to_json }}

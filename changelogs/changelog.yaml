@@ -1,6 +1,19 @@
 ---
+ancestor: null
 releases:
   0.1.0:
     release_date: "2026-12-10"
     changes:
       release_summary: Initial collection release.
+  0.2.0:
+    release_date: "2026-12-11"
+    changes:
+      release_summary: Add rich Discord embed notifications and split the ntfy and Discord templates.
+      minor_changes:
+        - notify - Discord notifications now send a rich embed (title, severity, optional
+          extra fields, update summary, timestamp, and hostname author) instead of plain
+          message content.
+        - notify - Split notification rendering into ``ntfy.j2`` (plain text) and
+          ``discord.j2`` (Discord webhook payload) templates.
+    fragments:
+      - notify-discord-embed.yml

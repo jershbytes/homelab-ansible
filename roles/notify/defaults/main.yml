@@ -1,7 +1,10 @@
 ---
 notify_enabled: true
 notify_title: "Patching complete on {{ inventory_hostname }}"
-notify_message: "" # optional full override
+notify_message: "" # optional full override for the ntfy message
+notify_severity: info # info, success, warning, or error
+notify_fields: {} # optional extra Discord embed fields, keyed by display name
+notify_timestamp: "" # unix epoch for the Discord timestamp; empty uses ansible_date_time.epoch
 notify_ntfy_url: "https://ntfy.sh"
 notify_ntfy_topic: "" # empty = skip ntfy
 notify_ntfy_priority: "default"
@@ -9,4 +12,13 @@ notify_ntfy_tags: ""
 notify_ntfy_token: "" # optional bearer token
 notify_discord_webhook_url: "" # empty = skip discord
 notify_username: "Ansible"
+notify_discord_avatar_url: ""
+notify_discord_color: "" # empty = derived from notify_severity
+notify_discord_colors:
+  info: 3447003
+  success: 5763719
+  warning: 16705372
+  error: 15548997
+notify_discord_content: ""
 notify_discord_content_limit: 1900
+notify_discord_description: "{{ notify_details | default('') }}"

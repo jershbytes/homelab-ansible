@@ -1,11 +1,11 @@
 ---
-- name: Render notification message
+- name: Render ntfy message
   ansible.builtin.set_fact:
     notify_rendered_message: >-
       {{
         notify_message
         if notify_message | length > 0
-        else lookup('ansible.builtin.template', role_path ~ '/templates/message.j2') | trim
+        else lookup('ansible.builtin.template', role_path ~ '/templates/ntfy.j2') | trim
       }}
 
 - name: Send notification to ntfy
@@ -29,9 +29,7 @@
     url: "{{ notify_discord_webhook_url }}"
     method: POST
     body_format: json
-    body:
-      content: "{{ notify_rendered_message | truncate(notify_discord_content_limit, true, '') }}"
-      username: "{{ notify_username }}"
+    body: "{{ lookup('ansible.builtin.template', role_path ~ '/templates/discord.j2') | from_json }}"
     status_code: [200, 204]
   no_log: true
   when:
